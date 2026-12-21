@@ -5,12 +5,12 @@ asr:
   model:
     path: /models/nemotron-3.5-asr-streaming-0.6b.q8_0.gguf
   batching:
-    state_arena_slots: 32        # maximum concurrent streams
+    state_arena_slots: 256       # maximum concurrent streams
   endpointing:
     enable: true                 # one final per utterance instead of one per connection
 
 http:
   host: 0.0.0.0
   port: 8080
-  threads: 40                    # one per open WebSocket, plus headroom
+  threads: 272                   # one per open WebSocket, plus headroom
   playground: false
