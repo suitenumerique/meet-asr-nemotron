@@ -10,7 +10,7 @@ asr:
     enable: true                 # one final per utterance instead of one per connection
 
 http:
-  host: 127.0.0.1                # only Caddy is exposed
-  port: 8081
+  host: 0.0.0.0
+  port: 8080
   threads: 40                    # one per open WebSocket, plus headroom
   playground: false

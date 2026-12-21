@@ -1,4 +1,4 @@
-# NeMo-Speech.cpp realtime ASR (Nemotron 3.5) behind Caddy
+# NeMo-Speech.cpp realtime ASR (Nemotron 3.5)
 
 # ---- base image to inherit from ----
 FROM nvidia/cuda:12.8.1-base-ubuntu24.04 AS base
@@ -55,7 +55,6 @@ RUN scripts/configure.sh cuda-asr \
 # ---- Production image ----
 FROM base AS production
 
-COPY --from=caddy:2.11 /usr/bin/caddy /usr/local/bin/caddy
 COPY --from=builder /opt/nemo-speech /opt/nemo-speech
 
 ENV PATH="/opt/nemo-speech/bin:$PATH"
@@ -70,9 +69,7 @@ ADD --chmod=644 \
     https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b/resolve/1c8deaecc64b91f034d73e08dd8b64625eb3395d/nemotron-3.5-asr-streaming-0.6b.q8_0.gguf \
     /models/nemotron-3.5-asr-streaming-0.6b.q8_0.gguf
 
-COPY Caddyfile /etc/caddy/Caddyfile
 COPY asr.yaml /etc/nemo-speech/asr.yaml
-COPY --chmod=755 entrypoint /usr/local/bin/entrypoint
 
 # Un-privileged user running the application
 ARG DOCKER_USER=1000
@@ -80,4 +77,4 @@ USER ${DOCKER_USER}
 
 EXPOSE 8080
 
-ENTRYPOINT ["/usr/local/bin/entrypoint"]
+CMD ["nemo-speech", "serve", "--config", "/etc/nemo-speech/asr.yaml"]

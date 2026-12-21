@@ -1,8 +1,7 @@
 # meet-asr-nemotron
 
 Docker image serving NVIDIA's Nemotron 3.5 streaming speech recognition model
-with [NeMo-Speech.cpp](https://github.com/NVIDIA/NeMo-Speech.cpp), behind Caddy.
-It is built for a single-container GPU host such as RunPod.
+with [NeMo-Speech.cpp](https://github.com/NVIDIA/NeMo-Speech.cpp).
 
 Only speech recognition is compiled in: no speech synthesis, translation,
 diarization or gRPC.
@@ -26,43 +25,15 @@ that supports CUDA 12.8 or newer.
 Clients authenticate with `Authorization: Bearer <secret>`. Without
 `NEMO_SPEECH_HTTP_API_KEY` the API is open.
 
-On RunPod, expose HTTP port 8080: its proxy terminates TLS, so Caddy serves
-plain HTTP.
+The server speaks plain HTTP. On RunPod, expose HTTP port 8080: its proxy
+terminates TLS.
 
 ## Self-hosting on a VM
 
 The VM needs an NVIDIA driver and the NVIDIA Container Toolkit.
 
-Behind a reverse proxy or load balancer that already terminates TLS, nothing
-changes: forward to port 8080, WebSocket upgrades included.
-
-Without one, give Caddy the public hostname and it serves HTTPS itself, with a
-certificate from Let's Encrypt. The DNS record must point to the VM and ports
-80 and 443 must be reachable:
-
-```yaml
-services:
-  asr:
-    image: lasuite/meet-asr-nemotron:main
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-    environment:
-      SITE_ADDRESS: asr.example.org
-      NEMO_SPEECH_HTTP_API_KEY: <secret>
-    volumes:
-      # Keeps the certificate across restarts. Must be writable by uid 1000:
-      # mkdir caddy-data && sudo chown 1000:1000 caddy-data
-      - ./caddy-data:/home/ubuntu/.local/share/caddy
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
-```
+The server does not terminate TLS: put a reverse proxy or load balancer in
+front of it and forward to port 8080, WebSocket upgrades included.
 
 ## Configuration
 
@@ -71,7 +42,6 @@ services:
   open WebSocket holds one worker.
 - Any key can be overridden at run time with a `NEMO_SPEECH_<KEY>` environment
   variable, for example `NEMO_SPEECH_HTTP_THREADS=80`.
-- [`Caddyfile`](Caddyfile) forwards port 8080 to the server on loopback.
 
 ## Build
 
