@@ -1,0 +1,13 @@
+# Tooling
+tool
+
+# Docs
+*.md
+
+# Git and CI
+.git
+.github
+
+# System-specific files
+.DS_Store
+**/.DS_Store
