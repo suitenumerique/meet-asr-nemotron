@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.0.1] - 2026-12-21
+
 ### Added
 
 - ✨(docker) serve Nemotron 3.5 streaming ASR with NeMo-Speech.cpp
@@ -16,3 +18,6 @@ and this project adheres to
 - ✨(tool) add a smoke test script
 - 👷(ci) publish the image to Docker Hub
 - 👷(ci) lint commits and the changelog with the shared workflows
+
+[unreleased]: https://github.com/suitenumerique/meet-asr-nemotron/compare/v0.0.1...main
+[0.0.1]: https://github.com/suitenumerique/meet-asr-nemotron/releases/tag/v0.0.1
