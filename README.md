@@ -15,7 +15,8 @@ docker run --gpus all -p 8080:8080 \
   lasuite/meet-asr-nemotron:main
 ```
 
-The host needs an NVIDIA driver that supports CUDA 12.8 or newer.
+The image is built for H100 and H200 GPUs only. The host needs an NVIDIA driver
+that supports CUDA 12.8 or newer.
 
 | Endpoint | Use |
 |---|---|

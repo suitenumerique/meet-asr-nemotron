@@ -33,6 +33,11 @@ RUN git clone https://github.com/NVIDIA/NeMo-Speech.cpp.git . \
     && git checkout ${NEMO_SPEECH_REF} \
     && git submodule update --init --depth 1 llama.cpp third_party/cpp-httplib
 
+# GPU architecture the CUDA kernels are compiled for: 90 is Hopper (H100, H200).
+# The image does not run on older GPUs. In a ";"-separated list, each entry
+# is a full compile of every kernel.
+ARG CUDA_ARCHITECTURES="90"
+
 # ASR and the HTTP server only: no TTS, NMT, diarization or gRPC.
 # GGML_NATIVE=OFF keeps the binary portable across host CPUs.
 # GGML_CUDA_NCCL=OFF avoids linking a multi-GPU library the base image lacks.
@@ -42,6 +47,7 @@ RUN scripts/configure.sh cuda-asr \
     -DNEMO_SPEECH_BUILD_MIC_CAPTURE=OFF \
     -DGGML_NATIVE=OFF \
     -DGGML_CUDA_NCCL=OFF \
+    "-DCMAKE_CUDA_ARCHITECTURES=${CUDA_ARCHITECTURES}" \
     && cmake --build --preset cuda-asr \
     && cmake --install build/cuda-asr --prefix /opt/nemo-speech
 
