@@ -1,0 +1,8 @@
+#!/bin/sh
+#
+# RunPod runs one container per pod (no compose), so Caddy rides along here.
+# nemo-speech is the main process: the container stops when it exits.
+
+caddy run --config /etc/caddy/Caddyfile --adapter caddyfile &
+
+exec nemo-speech serve --config /etc/nemo-speech/asr.yaml

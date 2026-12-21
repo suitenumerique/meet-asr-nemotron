@@ -1,0 +1,11 @@
+{
+	admin off
+}
+
+# SITE_ADDRESS unset: plain HTTP on :8080, for a host whose proxy terminates
+# TLS in front of the container (RunPod, or your own reverse proxy).
+# SITE_ADDRESS=asr.example.org: Caddy serves HTTPS itself on 443, with a
+# certificate it obtains and renews from Let's Encrypt.
+{$SITE_ADDRESS::8080} {
+	reverse_proxy 127.0.0.1:8081
+}

@@ -1,0 +1,39 @@
+name: Docker Hub Workflow
+run-name: Docker Hub Workflow
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'main'
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - 'main'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-and-push:
+    permissions:
+      contents: read
+    uses: suitenumerique/ci/.github/workflows/_docker-publish.yml@79b104fde52a766e4538789e987f5374e2ca7ef8 # v0.0.2
+    with:
+      image_name: lasuite/meet-asr-nemotron
+      context: .
+      file: ./Dockerfile
+      target: production
+      docker_user: "1000:1000"
+      # The CUDA backend is built for linux/amd64 only.
+      is_multi_platform: false
+      should_push: ${{ github.event_name != 'pull_request' }}
+      trivy_scan: false
+    secrets:
+      DOCKER_HUB_USER: ${{ secrets.DOCKER_HUB_USER }}
+      DOCKER_HUB_PASSWORD: ${{ secrets.DOCKER_HUB_PASSWORD }}

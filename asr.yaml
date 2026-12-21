@@ -1,0 +1,16 @@
+# nemo-speech serve configuration. The API key comes from NEMO_SPEECH_HTTP_API_KEY.
+asr:
+  backend:
+    gpu: 0
+  model:
+    path: /models/nemotron-3.5-asr-streaming-0.6b.q8_0.gguf
+  batching:
+    state_arena_slots: 32        # maximum concurrent streams
+  endpointing:
+    enable: true                 # one final per utterance instead of one per connection
+
+http:
+  host: 127.0.0.1                # only Caddy is exposed
+  port: 8081
+  threads: 40                    # one per open WebSocket, plus headroom
+  playground: false
