@@ -14,8 +14,8 @@ docker run --gpus all -p 8080:8080 \
   lasuite/meet-asr-nemotron:main
 ```
 
-The image is built for H100 and H200 GPUs only. The host needs an NVIDIA driver
-that supports CUDA 12.8 or newer.
+The image is built for Ada (L40, L40S, L4, RTX 40xx) and Hopper (H100, H200)
+GPUs only. The host needs an NVIDIA driver that supports CUDA 12.8 or newer.
 
 | Endpoint | Use |
 |---|---|
@@ -50,5 +50,6 @@ docker build --target production -t meet-asr-nemotron .
 ```
 
 The Dockerfile pins NeMo-Speech.cpp to a commit (`NEMO_SPEECH_REF`) and the
-model to a revision and checksum. Pushes to `main` and `v*` tags publish
+model to a revision and checksum. `CUDA_ARCHITECTURES` selects the GPUs the
+image supports, for example `--build-arg CUDA_ARCHITECTURES=90` for H100 only. Pushes to `main` and `v*` tags publish
 `lasuite/meet-asr-nemotron` to Docker Hub.

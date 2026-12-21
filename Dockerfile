@@ -33,10 +33,10 @@ RUN git clone https://github.com/NVIDIA/NeMo-Speech.cpp.git . \
     && git checkout ${NEMO_SPEECH_REF} \
     && git submodule update --init --depth 1 llama.cpp third_party/cpp-httplib
 
-# GPU architecture the CUDA kernels are compiled for: 90 is Hopper (H100, H200).
-# The image does not run on older GPUs. In a ";"-separated list, each entry
-# is a full compile of every kernel.
-ARG CUDA_ARCHITECTURES="90"
+# GPU architectures the CUDA kernels are compiled for, ";"-separated:
+# 89 is Ada (L40, L40S, L4, RTX 40xx), 90 is Hopper (H100, H200).
+# The image only runs on the GPUs listed here.
+ARG CUDA_ARCHITECTURES="89;90"
 
 # ASR and the HTTP server only: no TTS, NMT, diarization or gRPC.
 # GGML_NATIVE=OFF keeps the binary portable across host CPUs.
