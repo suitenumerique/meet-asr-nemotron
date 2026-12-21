@@ -60,6 +60,10 @@ COPY --from=builder /opt/nemo-speech /opt/nemo-speech
 
 ENV PATH="/opt/nemo-speech/bin:$PATH"
 
+# Create the directory first: when ADD creates it, --chmod applies to it too,
+# and a 644 directory cannot be entered by the unprivileged user.
+RUN mkdir /models
+
 # Nemotron 3.5 streaming ASR model (revision and checksum from NeMo-Speech.cpp's models/index.json)
 ADD --chmod=644 \
     --checksum=sha256:a5c435f294eea8f88ce68dd27b8c3bfea7f777cb2fbba04fcd30eaa555f429ae \
