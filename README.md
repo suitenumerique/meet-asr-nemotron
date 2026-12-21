@@ -66,5 +66,21 @@ The Dockerfile pins NeMo-Speech.cpp to a commit (`NEMO_SPEECH_REF`) and the
 model to a revision and checksum. `CUDA_ARCHITECTURES` selects the GPUs the
 image supports, for example `--build-arg CUDA_ARCHITECTURES=90` for H100 only.
 
-Pushes to `main` and `v*` tags publish `lasuite/meet-asr-nemotron` to Docker
-Hub.
+Pushes to `main` publish `lasuite/meet-asr-nemotron:main` to Docker Hub.
+
+## Contribute
+
+Commit titles follow `<gitmoji>(<scope>) <subject>` and commits have a body:
+[`.gitlint`](.gitlint) holds the rules, checked on pull requests. A pull
+request also adds a line to the `Unreleased` section of
+[`CHANGELOG.md`](CHANGELOG.md), or carries the `noChangeLog` label.
+
+## Release
+
+1. In [`CHANGELOG.md`](CHANGELOG.md), move the `Unreleased` entries under a
+   new `## [X.Y.Z] - YYYY-MM-DD` heading and update the links at the bottom.
+2. Commit on `main` as `🔖(release) release version X.Y.Z`.
+3. Tag that commit `vX.Y.Z` and push the tag.
+
+The tag publishes `lasuite/meet-asr-nemotron:vX.Y.Z` to Docker Hub and moves
+`latest` to it.

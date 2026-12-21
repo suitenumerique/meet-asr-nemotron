@@ -1,0 +1,16 @@
+name: Project quality Workflow
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    permissions:
+      contents: read
+    uses: suitenumerique/ci/.github/workflows/_project-quality.yml@79b104fde52a766e4538789e987f5374e2ca7ef8 # v0.0.2
+    with:
+      # tool/smoke_test.py is a command line script: it prints on purpose.
+      print_check_paths: ""

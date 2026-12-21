@@ -1,0 +1,21 @@
+name: Changelog Workflow
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  changelog:
+    permissions:
+      contents: read
+    uses: suitenumerique/ci/.github/workflows/_changelog.yml@79b104fde52a766e4538789e987f5374e2ca7ef8 # v0.0.2
