@@ -42,6 +42,19 @@ front of it and forward to port 8080, WebSocket upgrades included.
   open WebSocket holds one worker.
 - Any key can be overridden at run time with a `NEMO_SPEECH_<KEY>` environment
   variable, for example `NEMO_SPEECH_HTTP_THREADS=80`.
+- To replace the whole file, mount your own over `/etc/nemo-speech/asr.yaml`,
+  or mount a directory that contains `asr.yaml` at `/etc/nemo-speech`. It must
+  be readable by uid 1000:
+
+  ```bash
+  docker run --gpus all -p 8080:8080 \
+    -v ./asr.yaml:/etc/nemo-speech/asr.yaml:ro \
+    lasuite/meet-asr-nemotron:main
+  ```
+
+## Test
+
+[`tool/`](tool) has a script to check a running server.
 
 ## Build
 
@@ -51,5 +64,7 @@ docker build --target production -t meet-asr-nemotron .
 
 The Dockerfile pins NeMo-Speech.cpp to a commit (`NEMO_SPEECH_REF`) and the
 model to a revision and checksum. `CUDA_ARCHITECTURES` selects the GPUs the
-image supports, for example `--build-arg CUDA_ARCHITECTURES=90` for H100 only. Pushes to `main` and `v*` tags publish
-`lasuite/meet-asr-nemotron` to Docker Hub.
+image supports, for example `--build-arg CUDA_ARCHITECTURES=90` for H100 only.
+
+Pushes to `main` and `v*` tags publish `lasuite/meet-asr-nemotron` to Docker
+Hub.
